@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  hr-mcp:
+    container_name: ${MCP_CONTAINER}
+    build: .
+    restart: always
+    environment:
+      FRAPPE_URL: ${FRAPPE_URL}
+      FRAPPE_API_KEY: ${FRAPPE_API_KEY}
+      FRAPPE_API_SECRET: ${FRAPPE_API_SECRET}
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      VIRTUAL_PORT: ${VIRTUAL_PORT}
+      LETSENCRYPT_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    ports:
+      - "${HOST_PORT}:8000"
+
+networks:
+  default:
+    external:
+      name: nginx_proxy

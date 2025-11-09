@@ -1,6 +1,9 @@
-# Run multiple WordPress Docker containers with NGINX Proxy, LetsEncrypt and PHP Composer
+# Multi-Service Docker Infrastructure with NGINX Proxy and LetsEncrypt
 
-Each WordPress site runs its own container and is proxied by an NGINX Proxy that handles SSL thanks to LetsEncrypt.
+This repository supports multiple services proxied by an NGINX Proxy that handles SSL thanks to LetsEncrypt:
+- **WordPress Sites**: Multiple WordPress containers with PHP Composer
+- **Frappe HR MCP Server**: AI-powered HR management via Model Context Protocol
+
 This setup relies on https://github.com/jwilder/nginx-proxy and https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion
 
 ## Requirements
@@ -57,6 +60,37 @@ They will be installed by the composer container on `docker-compose up --build` 
 For each site navigate to its directory and:
 
 ``docker-compose up --build``
+
+## Frappe HR MCP Server Setup
+
+The `hr-mcp` directory contains a comprehensive Model Context Protocol server for AI-powered interaction with Frappe HR.
+
+### Features
+- 40+ tools for complete HR management (employees, leave, attendance, payroll, etc.)
+- Compatible with Claude, ChatGPT, and offline LLMs
+- REST API integration with Frappe HR
+- Docker deployment with SSL via Let's Encrypt
+- Hosted at: `hr.mcp.tattva.cloud`
+
+### Quick Start
+
+1. Navigate to the hr-mcp directory:
+```bash
+cd hr-mcp
+```
+
+2. Configure environment:
+```bash
+cp sample.env .env
+# Edit .env with your Frappe HR API credentials
+```
+
+3. Deploy:
+```bash
+./deploy.sh
+```
+
+For detailed documentation, see [hr-mcp/README.md](hr-mcp/README.md)
 
 ## Local Development
 
